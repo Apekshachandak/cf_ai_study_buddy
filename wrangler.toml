@@ -1,0 +1,21 @@
+name = "cf-ai-study-buddy"
+main = "src/worker.js"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "CHAT_SESSIONS"
+class_name = "ChatSession"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["ChatSession"]
+
+[vars]
+MAX_HISTORY = "20"
+
+# For local dev, run: wrangler dev --local
+# Note: AI binding requires `wrangler dev --remote` for Workers AI inference
